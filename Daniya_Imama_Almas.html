@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latte & Laughs | Modern Café</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- CSS Variables & Theme --- */
+        :root 
+        {
+            --bg-color: #FFF3DE;
+            /* Creamy Off-White */
+            --text-color: #2D241E;
+            /* Deep Coffee Brown */
+            --primary-color: #4A3426;
+            /* Rich Espresso */
+            --primary-light: #6B4E3D;
+            --secondary-color: #E6DCD3;
+            /* Warm Latte Beige */
+            --accent-color: #D4C5B9;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        * 
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body
+        {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 
+        {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        a 
+        {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        ul 
+        {
+            list-style: none;
+        }
+        img 
+        {
+            max-width: 100%;
+            display: block;
+        }
+        .container 
+        {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .btn 
+        {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .btn-primary 
+        {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        .btn-primary:hover 
+        {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .btn-outline 
+        {
+            background-color: transparent;
+            border-color: var(--white);
+            color: var(--white);
+        }
+        .btn-outline:hover 
+        {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .btn-outline-dark 
+        {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-outline-dark:hover 
+        {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        /* --- Navigation --- */
+        header 
+        {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        nav 
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo 
+        {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .nav-links 
+        {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a 
+        {
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active 
+        {
+            color: var(--primary-color);
+        }
+        .nav-links a.active::after 
+        {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        .menu-toggle 
+        {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* --- Sections Logic (SPA) --- */
+        .page-section 
+        {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .page-section.active 
+        {
+            display: block;
+        }
+        @keyframes fadeIn 
+        {
+            from 
+            {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to 
+            {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* --- Hero Section --- */
+        .hero 
+        {
+            height: 80vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://wallpapers.com/images/hd/cafe-background-a9tquohehoaxa4y8.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        .hero-content h1 
+        {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .hero-content p 
+        {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        .hero-buttons 
+        {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        /* --- Features --- */
+        .features 
+        {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .features-grid 
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .feature-item i 
+        {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        /* --- Menu Grid --- */
+        .menu-section 
+        {
+            padding: 80px 0;
+            background-color: #fdf7e1;
+        }
+        .section-title 
+        {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .section-subtitle 
+        {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .menu-tabs 
+        {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .tab-btn 
+        {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active,
+        .tab-btn:hover 
+        {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        .menu-grid 
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .menu-card 
+        {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            display: block;
+            /* Default display */
+        }
+        .menu-card.hidden 
+        {
+            display: none;
+        }
+        .menu-card:hover 
+        {
+            transform: translateY(-5px);
+        }
+        .menu-img 
+        {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .menu-details 
+        {
+            padding: 20px;
+        }
+        .menu-header 
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .menu-title 
+        {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .menu-price 
+        {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .menu-desc 
+        {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        /* order button */ 
+.custom-modal 
+{
+    display:none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000; /* High z-index to be on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6); /* Dark overlay */
+    padding-top: 50px;
+}
+.modal-content 
+{
+    background-color: var(--secondary-color); /* Use your warm latte beige color */
+    margin: 10% auto; /* Center it vertically and horizontally */
+    padding: 30px;
+    border: 1px solid var(--accent-color);
+    width: 80%;
+    max-width: 400px; /* Keep it nicely sized */
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    position: relative;
+    color: var(--text-color);
+}
+.modal-icon 
+{
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+.modal-content h3 
+{
+    color: var(--primary-color);
+    margin-top: 0;
+    font-family: 'Playfair Display', serif;
+}
+.modal-content p 
+{
+    font-size: 1em;
+    margin: 10px 0;
+}
+.modal-thank-you 
+{
+    font-style: italic;
+    color: var(--primary-light);
+    margin-bottom: 20px;
+}
+.modal-ok-btn 
+{
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+.modal-ok-btn:hover 
+{
+    background-color: var(--primary-light);
+}
+.modal-close-btn 
+{
+    color: var(--primary-color);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+        /* --- About Section --- */
+        .about-section 
+        {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-img img 
+        {
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        /* --- Blog Section --- */
+        .blog-grid 
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .blog-card 
+        {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .blog-content 
+        {
+            padding: 25px;
+        }
+        .blog-date 
+        {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .blog-title 
+        {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+  /* --- Service Page Styles (NEW) --- */
+        .services-grid 
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card 
+        {
+            padding: 25px;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        .service-card:hover 
+        {
+            background-color: var(--accent-color);
+        }
+        .service-icon 
+        {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .service-card h3 
+        {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            margin-top: 0;
+            font-family: var(--font-serif);
+        }
+        .order-cta 
+        {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: var(--accent-color);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .order-cta h3 
+        {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-family: var(--font-serif);
+        }
+        /* --- Contact Section --- */
+        .contact-container 
+        {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 80px 0;
+        }
+        .contact-form 
+        {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        .form-group 
+        {
+            margin-bottom: 20px;
+        }
+        .form-group label 
+        {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-control 
+        {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .contact-info-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        /* --- Footer --- */
+        footer 
+        {
+            background-color: #291c12;
+            color: #f1efef;
+            padding: 60px 0 30px;
+        }
+        .footer-grid 
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-title 
+        {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-links li 
+        {
+            margin-bottom: 10px;
+        }
+        .footer-links a:hover 
+        {
+            color: var(--white);
+        }
+        .footer-links a 
+        {
+            cursor: pointer;
+        }
+        .copyright 
+        {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+        }
+        /* --- Responsive --- */
+        @media (max-width: 768px) 
+        {
+            .nav-links 
+            {
+                display: none;
+            }
+            .menu-toggle 
+            {
+                display: block;
+            }
+            .hero-content h1 
+            {
+                font-size: 2.5rem;
+            }
+            .about-section 
+            {
+                grid-template-columns: 1fr;
+            }
+            .contact-container 
+            {
+                grid-template-columns: 1fr;
+            }
+        }
+        #feedback 
+        {
+            background-color: #fdf7e1;/* Cream color */ 
+            padding: 20px;
+            border-radius: 10px;/* Optional: rounded corners */
+        }
+        /* Table header styling (dark brown with white text) */
+        #feedback table thead tr th 
+        {
+            background-color: #5C2E0C;
+            /* Dark Brown */
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        /* Table body cells */
+        #feedback table tbody td 
+        {
+            padding: 8px;
+            text-align: center;
+        }
+        /* Radio button styling */
+        #feedback input[type="radio"] 
+        {
+            accent-color: #5C2E0D;/* Dark Brown selection color */
+        }
+        /* Submit button styling*/
+        #feedback button 
+        {
+            display: block;
+            margin: 20px auto 0 auto;
+            background-color: #5C2E0D;
+            /* Dark Brown */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #feedbackForm table 
+        {
+            width: 80%;
+            margin: 20px auto 0;
+            border-collapse: collapse;
+            table 
+            {
+                table thead tr th 
+                {
+                    background-color: #5C2E0C;
+                    /* Dark Brown */
+                    color: white;
+                    /* White Text */
+                    padding: 10px;
+                    text-align: center;
+                }
+                table 
+                {
+                    width: 80%;
+                    margin-left: auto;
+                    margin-right: auto;
+                    border-collapse: collapse;
+                    margin-top: 20px;
+                }
+            }
+        }
+        table tbody td 
+        {
+            padding: 8px;
+            text-align: center;
+        }
+        th,
+        td 
+        {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        th, class = "head">Title</th>td
+        {
+            background: #f0f0f0;
+        }
+        /* make the rating list look neat inside the cell */
+        .rating-list 
+        {
+            list-style-position: inside;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            text-align: left;
+        }
+        /* small styles for button and message */
+        .btn 
+        {
+            margin-top: 12px;
+            padding: 8px 14px;
+        }
+        #message 
+        {
+            color: rgb(74, 40, 13);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo" onclick="showPage('home')">
+                    ☕ Latte & Laughs
+                </div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                    <li><a onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+                    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+                    <li><a onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+                    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+                    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+                    <li><a onclick="showPage('feedback')" id="nav-feedback">Feedback</a></li>
+                    <li><a class="btn btn-primary" style="padding: 8px 20px; color: white;"
+                            onclick="showPage('order')">Order Online</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+    <!-- HOME PAGE -->
+    <div id="home" class="page-section active">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Brewed for Moments <br> of Joy</h1>
+                <p>Experience the perfect blend of artisanal coffee, fresh pastries, and a warm atmosphere designed for
+                    connection.</p>
+                <div class="hero-buttons">
+                    <a onclick="showPage('menu')" class="btn btn-primary">View Menu</a>
+                    <a onclick="showPage('about')" class="btn btn-outline">Our Story</a>
+                </div>
+            </div>
+        </section>
+        <section class="features container">
+            <div class="section-title">Why Choose Us?</div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">☕ Premium Coffee</h3>
+                    <p>Ethically sourced beans roasted to perfection.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">🥐 Fresh Bakery</h3>
+                    <p>Pastries baked fresh in-house every morning.</p>
+                </div>
+                <div class="feature-item">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">🛋 Cozy Vibes</h3>
+                    <p>The perfect spot to relax, work, or catch up.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- MENU PAGE -->
+    <div id="menu" class="page-section">
+        <section class="menu-section">
+            <div class="container">
+                <h2 class="section-title">Our Menu</h2>
+                <p class="section-subtitle">Handcrafted beverages and delicious bites.</p>
+                <div class="menu-tabs">
+                    <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+                    <button class="tab-btn" onclick="filterMenu('coffee')">Coffee</button>
+                    <button class="tab-btn" onclick="filterMenu('bakery')">Bakery</button>
+                    <button class="tab-btn" onclick="filterMenu('breakfast')">Breakfast</button>
+                    <button class="tab-btn" onclick="filterMenu('lunch')">Lunch</button>
+                    <button class="tab-btn" onclick="filterMenu('shakes')">Shakes</button>
+                </div>
+                <div class="menu-grid">
+                    <!-- Item 1: Coffee -->
+                     <div class="menu-card" data-category="coffee">
+                        <img src="https://static.vecteezy.com/system/resources/previews/029/467/022/large_2x/generative-ai-hot-cappuccino-with-latte-art-on-wooden-table-with-coffee-beans-photo.jpg"
+                            alt="Cappuccino" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Artisan Cappuccino</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">Artisan Cappuccino, rich, velvety espresso crowned with perfectly steamed milk and delicate foam.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://www.southernflavoring.com/cdn/shop/articles/iced_coffeeshutterstock_2330060877_4ad4f01e-b446-4ced-b159-a9d6e9b439c9.jpg?v=1753213121"
+                            alt="Latte" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Vanilla Latte</span>
+                                <span class="menu-price">Rs.900</span>
+                            </div>
+                            <p class="menu-desc">Smooth and velvety, our Vanilla Latte wraps rich espresso in a gentle touch of sweetness.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <!-- Item 2: Bakery -->
+                    <div class="menu-card" data-category="breakfast">
+                        <img src="https://www.bakehousecoffeeshop.co.uk/wp-content/uploads/2025/02/Banana-Nutella-Pancake-Stack.jpg"
+                            alt="Pancakes" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Nutella Pancakes</span>
+                                <span class="menu-price">Rs.700</span>
+                            </div>
+                            <p class="menu-desc">Fluffy pancakes stacked high, kissed with sweetness, morning comfort in
+                                every soft bite.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <!-- Item 3: Breakfast -->    
+                    <!-- Item 4: Bakery -->
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2017/06/Berry-Cheesecake-Recipe.jpg?resize=3924%2C2615&ssl=1"
+                            alt="Cheesecake" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Berry Cheesecake</span>
+                                <span class="menu-price">Rs.1800</span>
+                            </div>
+                            <p class="menu-desc">Creamy New York style cheesecake with fresh berry compote.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="breakfast">
+                        <img src="https://www.sorghumcheckoff.com/wp-content/uploads/2024/08/Sorg.-Waffles-003.jpg"
+                            alt="Waffles" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Waffles</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">Golden waffles with crisp edges and fluffy centers, sweet, warm comfort
+                                in every bite.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <!-- Item 5: Lunch -->
+                    <div class="menu-card" data-category="lunch">
+                        <img src="https://thecozyapron.com/wp-content/uploads/2013/08/turkey-club_08-18-13_1_ca.jpg"
+                            alt="Turkey Club Sandwich" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Turkey Club</span>
+                                <span class="menu-price">Rs.1000</span>
+                            </div>
+                            <p class="menu-desc">Roasted turkey, bacon, lettuce, tomato on multigrain bread.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <!-- Item 6: Coffee -->    
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://majestycoffee.com/cdn/shop/articles/americano_misto.jpg?v=1684064972"
+                            alt="Americano" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Americano Coffee</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">Bold, smooth Americano, pure espresso depth, balanced for every sip.
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="shakes">
+                        <img src="https://recipefairy.com/wp-content/uploads/2019/12/chocolate-milkshake-with-icecream-scaled.jpg"
+                            alt="Chocolate Milkshake" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Chocolate Milkshake</span>
+                                <span class="menu-price">Rs.450</span>
+                            </div>
+                            <p class="menu-desc">Creamy chocolate bliss, smooth, indulgent, and chilled to perfection in
+                                every sip.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://www.foodandwine.com/thmb/4_UScMzHQCxZzACBITHHmT_EM3U=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Chocolate-Chunk-Halwah-Cookies-FT-RECIPE0923-1f8df755df6d468da98887aa846a2fe3.jpg"
+                            alt="Cookies" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Cookies</span>
+                                <span class="menu-price">Rs.250</span>
+                            </div>
+                            <p class="menu-desc">Warm, melt-in-your-mouth cookies, simple moments made irresistibly
+                                delicious.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://www.biggerbolderbaking.com/wp-content/uploads/2020/11/Homemade-Dunkin-Donuts-WS-Thumb-scaled.jpg"
+                            alt="Donuts" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Donuts</span>
+                                <span class="menu-price">Rs.400</span>
+                            </div>
+                            <p class="menu-desc">Glazed, pillowy donuts crafted warm and sweet at dawn.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://www.cadburydessertscorner.com/hs-fs/hubfs/dc-website-2022/articles/mini-puff-pastry-desserts-perfect-for-teatime-parties/mini-puff-pastry-desserts-perfect-for-teatime-parties-feature.webp?width=768&height=432&name=mini-puff-pastry-desserts-perfect-for-teatime-parties-feature.webp"
+                            alt="Pastery" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Mini Puff Pastery</span>
+                                <span class="menu-price">Rs.300</span>
+                            </div>
+                            <p class="menu-desc">Delicate mini puffs, light and golden, little bites of flaky, buttery
+                                bliss.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="breakfast">
+                        <img src="https://realfood.tesco.com/media/images/1400X919-SMASHED-AVOCADO-ON-TOAST-BEST-023d08cc-576e-4b15-81f2-e5d30cd745a1-0-1400x919.jpg"
+                            alt="Avocado Toast" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Avocado Smash</span>
+                                <span class="menu-price">Rs.2000</span>
+                            </div>
+                            <p class="menu-desc">Sourdough toast topped with seasoned avocado and poached egg.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="lunch">
+                        <img src="https://assets.epicurious.com/photos/5b886cc5e0a1020c87b31e51/1:1/w_1920,c_limit/Penne-alla-vodka-30082018.jpg"
+                            alt="Pasta" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Penne Pasta</span>
+                                <span class="menu-price">Rs.900</span>
+                            </div>
+                            <p class="menu-desc">Penne cooked to perfection, capturing every drop of creamy, indulgent
+                                flavor.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkpXZOKXyMQ7pqku_QiEM8RQXh6aW5Uv5sJGO6-X1t0tPfqk7ShepSGSI&s=10"
+                            alt="Irish Coffee" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Irish Coffee</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">Silky cream floating atop rich, spirited brew, comfort and character in
+                                one glass.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://icecreambakery.in/wp-content/uploads/2024/12/Brownie-Recipe-with-Cocoa-Powder.jpg"
+                            alt="Brownie" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Brownie Pastry</span>
+                                <span class="menu-price">Rs.400</span>
+                            </div>
+                            <p class="menu-desc">Decadent brownie pastry with a rich, fudgy bite—pure chocolate bliss in
+                                every layer.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="lunch">
+                        <img src="https://www.howtocook.recipes/wp-content/uploads/2021/11/Vegetable-soup-recipe-500x375.jpg"
+                            alt="Soup" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Vegetable Soup</span>
+                                <span class="menu-price">Rs.1200</span>
+                            </div>
+                            <p class="menu-desc">A comforting bowl of soup, slow-simmered to bring out rich, hearty
+                                flavors.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://annaolson.ca/wp-content/uploads/2023/04/Croissants.jpg" alt="Croissant"
+                            class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Classic Croissant</span>
+                                <span class="menu-price">Rs.600</span>
+                            </div>
+                            <p class="menu-desc">Classic Croissant, golden, airy layers that melt in your mouth with every bite.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://img.sndimg.com/food/image/upload/f_auto,c_thumb,q_55,w_860,ar_3:2/v1/img/recipes/23/29/18/x38TQCFcRRiV1FJYbTLP_coffeefrappe2.jpg"
+                            alt="Frappé" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Frappé Coffee</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">A swirl of frosty coffee bliss, your Frappé escape, sip by sip.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="bakery">
+                        <img src="https://www.thecuriouschickpea.com/wp-content/uploads/2017/08/bagels-9-4.jpg"
+                            alt="Bagels" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Bagels New York</span>
+                                <span class="menu-price">Rs.500</span>
+                            </div>
+                            <p class="menu-desc">Chewy New York bagels, baked golden and glossy, iconic flavor in every
+                                hearty bite.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="shakes">
+                        <img src="https://www.allrecipes.com/thmb/3ce4xfQEXz7vzjbrPqM-qaZh-OY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/228324oreo-milkshakeFranceC4x3-8a55db984bf84d27bb3f5a4feab4ea20.jpg"
+                            alt="Oreo Milkshake" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Oreo Milkshake</span>
+                                <span class="menu-price">Rs.450</span>
+                            </div>
+                            <p class="menu-desc">Creamy, chocolate-kissed indulgence, an Oreo milkshake blended to pure,
+                                dreamy perfection.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="shakes">
+                        <img src="https://cookingfromheart.com/wp-content/uploads/2019/06/Mango-Mastani-1.jpg"
+                            alt="Mango Milkshake" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Mango Milkshake</span>
+                                <span class="menu-price">Rs.400</span>
+                            </div>
+                            <p class="menu-desc">Cool, creamy mango bliss, sun-ripened sweetness blended into every
+                                refreshing sip.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="lunch">
+                        <img src="https://kotanyi-en.imgix.net/wp-content/uploads/2022/07/Wraps_web.jpg?auto=format,compress"
+                            alt="Wraps" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Wraps</span>
+                                <span class="menu-price">Rs.700</span>
+                            </div>
+                            <p class="menu-desc">Warm, soft wraps rolled to perfection and packed with fresh, flavorful
+                                fillings.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://cdn.shopify.com/s/files/1/0601/8783/6659/files/Espresso-cup-with-coffee-beans.jpg?v=1655750550"
+                            alt="Espresso" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Espresso</span>
+                                <span class="menu-price">Rs.700</span>
+                            </div>
+                            <p class="menu-desc">Smooth yet robust, a small cup with a big, unforgettable punch.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://www.pamperedchef.com/iceberg/com/recipe/2131269-lg.jpg" alt="Caffè Mocha"
+                            class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Caffè Mocha</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">Bold and concentrated, a pure shot of rich coffee intensity.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="shakes">
+                        <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/06/strawberry-milkshake-recipe-480x270.jpg"
+                            alt="Strawberry Milkshake" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Strawberry Milkshake</span>
+                                <span class="menu-price">Rs.450</span>
+                            </div>
+                            <p class="menu-desc">Creamy, chilled strawberry shake, sweet, fruity bliss in every
+                                refreshing sip.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-category="coffee">
+                        <img src="https://img.taste.com.au/UHFv39Ks/taste/2020/05/jun20_vietnamese-iced-coffee-161761-1.jpg"
+                            alt="Iced Coffee" class="menu-img">
+                        <div class="menu-details">
+                            <div class="menu-header">
+                                <span class="menu-title">Iced Coffee</span>
+                                <span class="menu-price">Rs.800</span>
+                            </div>
+                            <p class="menu-desc">Cool, bold iced coffee, crisp, refreshing energy in every sip.</p>
+                            <button class="btn btn-primary" style="width: 100%" onclick="showPage('order')">Add to
+                                Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-section">
+        <div class="container">
+            <div class="about-section">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&auto=format&fit=crop"
+                        alt="Cafe Interior">
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title" style="text-align: left;">Our Vision Statement:</h2>
+                    <p style="margin-bottom: 20px;text-align: justify;" >To be the heart of our community, welcoming hub where people feel at
+                        home the moment they walk in. A space built on connection and creativity, where conversations
+                        flow easily, ideas come to life, and neighbors become friends.</p>
+                    <p style="margin-bottom: 20px;text-align: justify;" >We aim to create an environment where simple daily joys are
+                        celebrated: the comfort of a familiar cup, the excitement of discovering something new, and the
+                        peaceful pause that makes a busy day feel lighter.</p>
+                    <p style="margin-bottom: 20px;text-align: justify;" >Every cup we serve is more than a drink, it’s an invitation to slow
+                        down, share a moment, and feel part of something meaningful.</p>
+                    <h2 class="section-title" style="text-align: left;">Our Mission:</h2>
+                    <p style="margin-bottom: 20px;text-align: justify;" >To enrich the lives of our customers by offering exceptional,
+                        ethically-sourced coffee and freshly baked pastries in a warm, friendly, and laughter-filled
+                        environment.</p>
+                    <p style="margin-bottom: 20px;text-align: justify;" >We’re dedicated to creating a place where people feel comfortable,
+                        connected, and cared for, a spot to relax, recharge, or share moments with others.</p>
+                    <p style="margin-bottom: 20px;text-align: justify;" >Every cup and every pastry is crafted with intention, bringing
+                        together quality, kindness, and the joy of everyday living.</p>
+                    <a onclick="showPage('contact')" class="btn btn-outline-dark">Visit Us Today</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- BLOG PAGE -->
+    <div id="blog" class="page-section">
+        <div class="container" style="padding: 80px 20px;">
+            <h2 class="section-title">The Coffee Blog</h2>
+            <p class="section-subtitle">News, recipes, and stories from the world of coffee.</p>
+            <div class="social-links">
+                <h3 class="social-heading">Follow Us on Social Media</h3>
+                <a href="https://www.facebook.com/share/1FmwYjX7Fi/" target="_blank">Facebook|</a>
+                <a href="https://www.instagram.com/latte_laughss?utm_source=qr&igsh=MWdybGQ2eWt2aDM5eA=="
+                    target="_blank">Instagram|</a>
+                <a href="https://x.com/Latte_Laughs?t=LsfDxmrZfaFP9VkVX7PJqg&s=09" target="_blank">Twitter | X</a>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="https://cococino.com.au/cdn/shop/articles/organic-coffee-beans-or-the-history-and-origins-cococino-coffee.jpg?v=1674717408"
+                        alt="Coffee History" class="menu-img" style="height: 250px;">
+                    <div class="blog-content">
+                        <span class="blog-date">October 12, 2025</span>
+                        <h3 class="blog-title">The Legend of the Bean: A Coffee History</h3>
+                        <p style="text-align: justify;">Trace the legendary journey of the coffee bean, from its mythical discovery in the highlands
+                            of
+                            Ethiopia to its status as a global phenomenon today.</p>
+                        <a href="https://www.aboutcoffee.org/origins/history-of-coffee/" class="btn btn-outline-dark"
+                            style="margin-top: 15px; padding: 8px 15px; border-radius: 5px;">Read More &rarr;</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <img src="https://equipoisecoffee.com/wp-content/uploads/2025/04/0365d018-c44b-4903-afb4-e1dd89093774ltNRhtFEiZ_B-4DWmPJznEXZYjKi0yfl.jpg"
+                        alt="Pour Over Coffee" class="menu-img" style="height: 250px;">
+                    <div class="blog-content">
+                        <span class="blog-date">October 01, 2025</span>
+                        <h3 class="blog-title">Pour-Over Perfection: Your Ultimate Brewing Guide</h3>
+                        <p style="text-align: justify;">Unlock the secrets to a perfectly balanced cup. We break down the variables: grind size,
+                            water
+                            temperature, and the crucial pour technique for maximum flavor.</p>
+                        <a href="https://www.highlandercoffee.com/unlocking-the-secrets-of-your-morning-cup-a-guide-to-the-path-of-coffee-from-tree-to-cup/"
+                            class="btn btn-outline-dark"
+                            style="margin-top: 15px; padding: 8px 15px; border-radius: 5px;">Read More &rarr;</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <img src="https://trellis.net/wp-content/uploads/2024/07/coffee_farmer_sstock.jpg?w=1024"
+                        alt="Coffee Farmer" class="menu-img" style="height: 250px;">
+                    <div class="blog-content">
+                        <span class="blog-date">September 15, 2025</span>
+                        <h3 class="blog-title">Fair Trade & Flavor: Why Ethical Sourcing Matters</h3>
+                        <p style="text-align: justify;">Learn about our commitment to sustainable farming and fair wages, and how choosing ethical
+                            beans
+                            not only supports farmers but delivers better taste.</p>
+                        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11101400/" class="btn btn-outline-dark"
+                            style="margin-top: 15px; padding: 8px 15px; border-radius: 5px;">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- START: SERVICE PAGE -->
+<div id="services" class="page-section">
+    <div class="container" style="padding: 80px 20px;">
+        <h2 class="section-title">Our Dedicated Services</h2>
+        <p class="section-subtitle">Dedicated to personalized service with care and excellence.</p>
+        <div class="social-links">
+            <h3 class="social-heading">Make Your Event Special</h3>
+            <p>Ready to book? Contact us for a personalized quote.</p>
+        </div>
+        <div class="blog-grid">
+            <!-- Service Card 1: Catering -->
+            <div class="blog-card">
+                <img src="https://www.savourychef.com/wp-content/uploads/2024/07/SCF_mobile_espresso-bar-3a.jpg" alt="Coffee Catering"
+                    class="menu-img" style="height: 250px;">
+                <div class="blog-content">
+                    <span class="blog-date">Full-Service Packages</span>
+                    <h3 class="blog-title">Mobile Coffee Bar & Event Catering Experts</h3>
+                    <p style="text-align: justify;">Bring the Latte & Laughs experience to your next event! We offer full-service mobile espresso
+                        bars, professional baristas, and a selection of our signature pastries.</p>
+                    <a href="https://www.instagram.com/latte_laughss?utm_source=qr&igsh=MWdybGQ2eWt2aDM5eA==" class="btn btn-outline-dark"
+                        style="margin-top: 15px; padding: 8px 15px; border-radius: 5px;">View Packages &rarr;</a>
+                </div>
+            </div>
+            <!-- Service Card 2: Corporate Consulting -->
+            <div class="blog-card">
+                <img src="https://texascoffeeschool.com/wp-content/uploads/2020/08/barista-training-coffee-shop-business.jpg" alt="Barista Training"
+                    class="menu-img" style="height: 250px;">
+                <div class="blog-content">
+                    <span class="blog-date">Expert Guidance</span>
+                    <h3 class="blog-title">Coffee Shop Consulting & Training</h3>
+                    <p style="text-align: justify;">Starting your own café? Our experts can help with sourcing, equipment setup, menu development,
+                        and professional barista training for your team.</p>
+                    <a href="https://www.instagram.com/latte_laughss?utm_source=qr&igsh=MWdybGQ2eWt2aDM5eA==" class="btn btn-outline-dark"
+                        style="margin-top: 15px; padding: 8px 15px; border-radius: 5px;">Request Consultation &rarr;</a>
+                </div>
+            </div>
+            <!-- Service Card 3: Wholesale Beans -->
+            <div class="blog-card">
+                <img src="https://usroast.com/cdn/shop/articles/understanding-wholesale-coffee-costs-927835.jpg?v=1713886527" alt="Bag of Coffee Beans"
+                    class="menu-img" style="height: 250px;">
+                <div class="blog-content">
+                    <span class="blog-date">Bulk Ordering Available</span>
+                    <h3 class="blog-title">Wholesale Coffee Bean Supply & Distribution</h3>
+                    <p style="text-align: justify;">Partner with us! We supply businesses, restaurants, and offices with our freshly roasted,
+                        ethically sourced signature coffee blends at competitive wholesale prices.</p>
+                    <a href="https://www.instagram.com/latte_laughss?utm_source=qr&igsh=MWdybGQ2eWt2aDM5eA==" class="btn btn-outline-dark"
+                        style="margin-top: 15px; padding: 8px 15px; border-radius: 5px;">Inquire Now &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-section">
+        <div class="container" style="padding: 80px 20px;">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">We'd love to hear from you.</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <div style="font-size: 1.5rem;">📍</div>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>Prism Arcade 1, Phase 7, Bahria Town, Islamabad, Pakistan.</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div style="font-size: 1.5rem;">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>(+92) 321-6568930</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div style="font-size: 1.5rem;">✉</div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>latteandlaughs@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- GOOGLE MAP EMBED -->
+            <div class="map-container" style="margin-top: 40px;">
+                <iframe
+                    src="https://www.google.com/maps?q=Prism+Arcade+1+Phase+7+Bahria+Town+Islamabad+Pakistan&output=embed"
+                    width="100%" height="400" frameborder="0" style="border:0; border-radius: 10px;" allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    <!--Feedback-->
+    <div style="background-color:#FFF3DE;" id="feedback" class="page-section">
+        <div class="container" style="padding: 80px 20px;">
+        <h2 class="section-title">Feedback Form </h2>
+        <p class="section-subtitle">Help us improve by sharing your feedback!</p>
+        <form id="feedbackForm">
+            <table style="margin: 0 auto; border: 1px solid black;">
+                <thead>
+                    <tr>
+                        <th>Rating</th>
+                        <th>Environment</th>
+                        <th>Staff</th>
+                        <th>Food</th>
+                        <th>Management</th>
+                        <th>Quality</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- The first column is a single cell that contains the ordered list of ratings.
+                                It spans 5 rows (one row for each rating level) so the list stays inside the table. -->
+                    <tr>
+                        <td rowspan="5" style="width:160px; text-align:left; padding-left:10px;">
+                            <ol class="rating-list">
+                                <li>Excellent</li>
+                                <br />
+                                <li>Good</li>
+                                <br>
+                                <li>Normal</li>
+                                <br />
+                                <li>Bad</li>
+                                <br />
+                                <li>Worse</li>
+                            </ol>
+                        </td>
+                        <!-- For each row, keep radio buttons for that rating level -->
+                        <td><input type="radio" name="environment" value="Excellent"></td>
+                        <td><input type="radio" name="staff" value="Excellent"></td>
+                        <td><input type="radio" name="food" value="Excellent"></td>
+                        <td><input type="radio" name="management" value="Excellent"></td>
+                        <td><input type="radio" name="quality" value="Excellent"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="environment" value="Good"></td>
+                        <td><input type="radio" name="staff" value="Good"></td>
+                        <td><input type="radio" name="food" value="Good"></td>
+                        <td><input type="radio" name="management" value="Good"></td>
+                        <td><input type="radio" name="quality" value="Good"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="environment" value="Normal"></td>
+                        <td><input type="radio" name="staff" value="Normal"></td>
+                        <td><input type="radio" name="food" value="Normal"></td>
+                        <td><input type="radio" name="management" value="Normal"></td>
+                        <td><input type="radio" name="quality" value="Normal"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="environment" value="Bad"></td>
+                        <td><input type="radio" name="staff" value="Bad"></td>
+                        <td><input type="radio" name="food" value="Bad"></td>
+                        <td><input type="radio" name="management" value="Bad"></td>
+                        <td><input type="radio" name="quality" value="Bad"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="environment" value="Worse"></td>
+                        <td><input type="radio" name="staff" value="Worse"></td>
+                        <td><input type="radio" name="food" value="Worse"></td>
+                        <td><input type="radio" name="management" value="Worse"></td>
+                        <td><input type="radio" name="quality" value="Worse"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button
+                style="display: block; margin: 0 auto; background-color: #5C2E0D; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Submit</button>
+        </form>
+        </div>
+    </div>
+    <div id="message"></div>
+    </div>
+    </div>
+<div id="order" class="page-section">
+    <div class="container" style="padding: 80px 0; max-width: 600px;">
+        <div class="contact-form">
+            <h2 class="section-title">Order Online</h2>
+            <p class="section-subtitle" style="margin-bottom: 30px;">Skip the line and pick up your favorites.</p>
+            <div id="orderSuccessModal" class="custom-modal">
+                <div class="modal-content">
+                    <span class="modal-close-btn">&times;</span>
+                    <div class="modal-icon">☕</div>
+                    <h3>Order Placed Successfully!</h3>
+                    <p>Your order is confirmed. It will be ready for pickup or delivery <strong>soon!</strong>.</p>
+                    <p class="modal-thank-you">Thank you for choosing Latte & Laughs!</p>
+                    <button class="modal-ok-btn">Got It!</button>
+                </div>
+            </div>
+            <form onsubmit="showOrderSuccessModal(); return false;">
+                <div class="form-group">
+                    <label>Choose Your Items and Quantity</label>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="vanilla-latte"
+                                    data-price="900" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Vanilla Latte
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-vanilla-latte" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 900</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="artisan-cappuccino"
+                                    data-price="800" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Artisan Cappuccino
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-artisan-cappuccino" class="item-qty-input" value="1"
+                                    min="1"max="10" disabled onchange="calculateOrderTotal()"
+                                    style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="americano-coffee"
+                                    data-price="800" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Americano Coffee
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-americano-coffee" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="irish-coffee"
+                                    data-price="800" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Irish Coffee
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-irish-coffee" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="frappe-coffee"
+                                    data-price="800" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Frappé Coffee
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-frappe-coffee" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="caffe-mocha" data-price="800"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Caffè Mocha
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-caffe-mocha" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="iced-coffee" data-price="800"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Iced Coffee
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-iced-coffee" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="espresso" data-price="700"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Espresso
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-espresso" class="item-qty-input" value="1" min="1" max="10"disabled
+                                    onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 700</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="classic-croissant"
+                                    data-price="600" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Classic Croissant
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-classic-croissant" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 600</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="berry-cheesecake"
+                                    data-price="1800" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Berry Cheesecake
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-berry-cheesecake" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 1800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="mini-puff-pastery"
+                                    data-price="250" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Mini Puff Pastery
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-mini-puff-pastery" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 250</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="donuts" data-price="400"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Donuts
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-donuts" class="item-qty-input" value="1" min="1" max="10"disabled
+                                    onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 400</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="cookies" data-price="350"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Cookies
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-cookies" class="item-qty-input" value="1" min="1" max="10"disabled
+                                    onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 350</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="bagels-new-york"
+                                    data-price="500" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Bagels New York
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-bagels-new-york" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 500</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="nutella-pancakes"
+                                    data-price="700" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Nutella Pancakes
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-nutella-pancakes" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 700</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="avocado-smash"
+                                    data-price="2000" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Avocado Smash
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-avocado-smash" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 2000</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="waffles" data-price="800"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Waffles
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-waffles" class="item-qty-input" value="1" min="1" max="10"disabled
+                                    onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 800</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="turkey-club"
+                                    data-price="1000" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Turkey Club
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-turkey-club" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 1000</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="penne-pasta" data-price="900"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Penne Pasta
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-penne-pasta" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 900</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="vegetable-soup"
+                                    data-price="1200" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Vegetable Soup
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-vegetable-soup" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 1200</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="wraps" data-price="700"
+                                    onchange="toggleQty(this); calculateOrderTotal();" style="margin-right: 10px;">
+                                Wraps
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-wraps" class="item-qty-input" value="1" min="1" max="10"disabled
+                                    onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 700</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="chocolate-milkshake"
+                                    data-price="450" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Chocolate Milkshake
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-chocolate-milkshake" class="item-qty-input" value="1"
+                                    min="1"max="10" disabled onchange="calculateOrderTotal()"
+                                    style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 450</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="oreo-milkshake"
+                                    data-price="450" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Oreo Milkshake
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-oreo-milkshake" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 450</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="mango-milkshake"
+                                    data-price="400" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Mango Milkshake
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-mango-milkshake" class="item-qty-input" value="1" min="1"max="10"
+                                    disabled onchange="calculateOrderTotal()" style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 400</span>
+                            </div>
+                        </div>
+                        <div class="item-row"
+                            style="display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; flex-grow: 1;">
+                                <input type="checkbox" class="item-checkbox" data-item-id="strawberry-milkshake"
+                                    data-price="450" onchange="toggleQty(this); calculateOrderTotal();"
+                                    style="margin-right: 10px;">
+                                Strawberry Milkshake
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="qty-strawberry-milkshake" class="item-qty-input" value="1"
+                                    min="1"max="10" disabled onchange="calculateOrderTotal()"
+                                    style="width: 50px; text-align: center;">
+                                <span class="item-price-display" style="width: 70px; text-align: right;">Rs. 450</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size: 1.4em; margin: 20px 0; border-top: 1px solid #ccc; padding-top: 10px;">
+                    <strong>Order Total:</strong>
+                    <span id="order-total-display">Rs. 0.00</span>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Pickup Time</label>
+                    <select class="form-control">
+                        <option>15 mins</option>
+                        <option>30 mins</option>
+                        <option>45 mins</option>
+                        <option>60 mins</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="footer-title">Latte & Laughs</h4>
+                    <p style="text-align: justify;">Step into a space designed for comfort and connection, where the aroma of freshly brewed coffee invites you to slow down. This is more than just a café, it’s a cozy sanctuary for the soul, a haven where creative minds find inspiration in the quiet buzz and warm lighting, and friends gather over shared laughter and steaming mugs. Here, every moment is crafted to nourish both your spirit and your sense of belonging.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="showPage('menu')">Menu</a></li>
+                        <li><a onclick="showPage('about')">About</a></li>
+                        <li><a onclick="showPage('blog')">Blog</a></li>
+                        <li><a onclick="showPage('services')">Services</a></li>
+                        <li><a onclick="showPage('contact')">Contact</a></li>
+                        <li><a onclick="showPage('feedback')">Feedback</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Hours</h4>
+                    <ul class="footer-links">
+                        <li>Mon-Fri: 7am - 8pm</li>
+                        <li>Sat-Sun: 7am - 11pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Latte & Laughs. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script>
+        function showPage(pageId) 
+        {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+            // Show selected section
+            const activeSection = document.getElementById(pageId);
+            if (activeSection) 
+            {
+                activeSection.classList.add('active');
+            }
+            // Update Nav State
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeLink = document.getElementById('nav-' + pageId);
+            if (activeLink) activeLink.classList.add('active');
+            // Close mobile menu if open
+            const navLinksContainer = document.querySelector('.nav-links');
+            if (window.innerWidth <= 768) 
+            {
+                navLinksContainer.style.display = 'none';
+            }
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        // order button
+       function showOrderSuccessModal() 
+       {
+            const modal = document.getElementById('orderSuccessModal');
+            if (!modal) 
+            {
+                console.error("Modal element with ID 'orderSuccessModal' not found!");
+                return; // Stop the function if the modal is missing
+            }
+            modal.style.display = 'block';
+            const closeBtn = modal.querySelector('.modal-close-btn');
+            const okBtn = modal.querySelector('.modal-ok-btn');
+            const closeModal = () => 
+            {
+                modal.style.display = 'none';
+            };
+            if (closeBtn) 
+            {
+                closeBtn.onclick = closeModal;
+            }
+            if (okBtn) 
+            {
+                okBtn.onclick = closeModal;
+            }
+        }  
+        // live calculation bill   
+                // NEW: Helper function to enable/disable quantity input based on checkbox state
+                    function toggleQty(checkbox) 
+                    {
+                        const itemId = checkbox.getAttribute('data-item-id');
+                        const qtyInput = document.getElementById(`qty-${itemId}`);
+                        if (qtyInput) 
+                        {
+                            qtyInput.disabled = !checkbox.checked;
+                            if (!checkbox.checked) {
+                                qtyInput.value = 1; // Reset quantity when deselected
+                            }
+                        }
+                    }
+                    // NEW: Function to calculate total for multiple items (checkboxes)
+                    function calculateOrderTotal() 
+                    {
+                        let total = 0;
+                        // Select all CHECKED checkboxes
+                        const selectedItems = document.querySelectorAll('.item-checkbox:checked');
+                        selectedItems.forEach(checkbox => 
+                        {
+                            const price = parseFloat(checkbox.getAttribute('data-price'));
+                            const itemId = checkbox.getAttribute('data-item-id');
+                            const qtyInput = document.getElementById(`qty-${itemId}`);
+                            // Ensure price and quantity are valid numbers
+                            const quantity = qtyInput ? parseInt(qtyInput.value) : 1;
+                            if (!isNaN(price) && !isNaN(quantity) && quantity > 0) 
+                            {
+                                total += price * quantity;
+                            }
+                        });
+                        // Update the total display on the screen
+                        const totalDisplay = document.getElementById('order-total-display');
+                        if (totalDisplay) 
+                        {
+                            // Format the total to two decimal places
+                            totalDisplay.textContent = `Rs. ${total.toFixed(2)}`;
+                        }
+                    }
+                    window.onload = function () 
+                    {
+                        // Other onload functions can go here
+                        calculateOrderTotal();
+                    };
+        function filterMenu(category) 
+        {
+            // Update Tabs
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => 
+            {
+                if (tab.textContent.toLowerCase() === category || (category === 'all' && tab.textContent === 'All')) 
+                {
+                    tab.classList.add('active');
+                } else 
+                {
+                    tab.classList.remove('active');
+                }
+            });
+            // Filter Items
+            const items = document.querySelectorAll('.menu-card');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) 
+                {
+                    item.classList.remove('hidden');
+                } else 
+                {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') 
+            {
+                navLinks.style.display = 'none';
+            } 
+            else 
+            {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '100';
+            }
+        });
+        // Simple submit handler just shows a message
+        document.getElementById('feedbackForm').addEventListener('submit', function (e) 
+        {
+            e.preventDefault();
+            document.getElementById('message').textContent = 'Thank you — your feedback is submitted.';
+            // form.reset(); // agar chaho select clear karne ke liye enable karo
+        });
+    </script>
+</body>
+</html>
