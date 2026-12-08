@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="Discover handcrafted coffee, fresh pastries, and the warm atmosphere of Latte &amp; Laughs." name="description"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Latte &amp; Laughs | Modern Caf&eacute;
+  </title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+  <style>
+   /* -------------------- BASIC PAGE STYLES -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #FFF3DE;
+    color: #2D241E;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* -------------------- BUTTON LINKS -------------------- */
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #4A3426;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #6B4E3D;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-outline-dark {
+    border-color: #4A3426;
+    color: #4A3426;
+}
+
+.btn-outline-dark:hover {
+    background-color: #4A3426;
+    color: #FFFFFF;
+}
+
+/* -------------------- HEADER AND NAVIGATION -------------------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 20px 0;
+}
+
+.logo {
+    display: inline-block;
+    color: #4A3426;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+.nav-item {
+    margin: 8px 12px;
+}
+
+.nav-link {
+    color: #666666;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #4A3426;
+}
+
+.nav-order-btn {
+    color: #FFFFFF;
+    padding: 8px 20px;
+}
+
+/* -------------------- HOME / HERO SECTION -------------------- */
+.hero {
+    height: 80vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://wallpapers.com/images/hd/cafe-background-a9tquohehoaxa4y8.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.hero-title {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-size: 1.2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-button {
+    margin: 10px;
+}
+
+/* -------------------- FEATURES SECTION -------------------- */
+.features {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    text-align: center;
+}
+
+.section-title {
+    margin-bottom: 10px;
+    color: #4A3426;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.feature-item {
+    width: 30%;
+    padding: 10px;
+}
+
+.feature-title {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+/* -------------------- MENU SECTION -------------------- */
+.menu-section {
+    padding: 80px 0;
+    background-color: #FDF7E1;
+}
+
+.section-subtitle {
+    margin-bottom: 40px;
+    color: #666666;
+    text-align: center;
+}
+
+.menu-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    margin: 1.5%;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+}
+
+.menu-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.menu-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.menu-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.menu-price {
+    color: #4A3426;
+    font-weight: 700;
+}
+
+.menu-desc {
+    flex-grow: 1;
+    margin-bottom: 20px;
+    color: #666666;
+    font-size: 0.9rem;
+}
+
+.menu-order-btn {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+}
+
+/* -------------------- ABOUT SECTION -------------------- */
+.about-section {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 80px 0;
+}
+
+.about-img,
+.about-content {
+    width: 50%;
+    padding: 0 20px;
+}
+
+.about-photo {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+}
+
+.about-title {
+    text-align: left;
+}
+
+.about-description {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* -------------------- BLOG AND SERVICES -------------------- */
+.content-section {
+    padding: 80px 20px;
+}
+
+.social-links {
+    margin: 25px 0 35px;
+    text-align: center;
+}
+
+.social-heading {
+    margin-bottom: 10px;
+    color: #4A3426;
+}
+
+.social-link {
+    margin: 0 8px;
+    color: #4A3426;
+    text-decoration: underline;
+}
+
+.blog-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px -10px 0;
+}
+
+.blog-card {
+    width: 30%;
+    margin: 1.5%;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+}
+
+.blog-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.blog-content {
+    padding: 25px;
+}
+
+.blog-date {
+    display: block;
+    margin-bottom: 10px;
+    color: #999999;
+    font-size: 0.85rem;
+}
+
+.blog-title {
+    margin-bottom: 15px;
+    color: #4A3426;
+    font-size: 1.3rem;
+}
+
+.blog-description {
+    text-align: justify;
+}
+
+.blog-link {
+    margin-top: 15px;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+/* -------------------- CONTACT SECTION -------------------- */
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.contact-info {
+    width: 50%;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+}
+
+.contact-icon {
+    width: 55px;
+    font-size: 1.5rem;
+}
+
+.map-container {
+    margin-top: 40px;
+}
+
+.map-frame {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* -------------------- FOOTER -------------------- */
+footer {
+    padding: 60px 0 30px;
+    background-color: #291C12;
+    color: #F1EFEF;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.footer-column {
+    width: 30%;
+    margin-bottom: 25px;
+}
+
+.footer-title {
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    font-size: 1.2rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-item {
+    margin-bottom: 10px;
+}
+
+.footer-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.copyright {
+    padding-top: 30px;
+    border-top: 1px solid #333333;
+    text-align: center;
+}
+
+/* -------------------- RESPONSIVE LAYOUT -------------------- */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .feature-item {
+        width: 48%;
+    }
+
+    .menu-card,
+    .blog-card {
+        width: 47%;
+        margin: 1.5%;
+    }
+
+    .about-img,
+    .about-content,
+    .contact-info {
+        width: 100%;
+    }
+
+    .about-img {
+        margin-bottom: 30px;
+    }
+
+    .footer-column {
+        width: 48%;
+    }
+}
+
+@media (max-width: 520px) {
+    .nav-item {
+        margin: 6px 8px;
+    }
+
+    .feature-item,
+    .menu-card,
+    .blog-card,
+    .footer-column {
+        width: 100%;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+  </style>
+ </head>
+ <body>
+  <!-- Navigation -->
+  <header>
+   <div class="container">
+    <nav>
+     <a class="logo" href="#home">
+      ☕ Latte &amp; Laughs
+     </a>
+     <ul class="nav-links">
+      <li class="nav-item">
+       <a class="active nav-link" href="#home">
+        Home
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="#menu">
+        Menu
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="#about">
+        About
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="#blog">
+        Blog
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="#services">
+        Services
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="#contact">
+        Contact
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="btn btn-primary nav-order-btn nav-link" href="tel:+923176447855">
+        Call to Order
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+  <main>
+   <section class="site-section" id="home">
+    <section class="hero">
+     <div class="container hero-content">
+      <h1 class="hero-title">
+       Brewed for Moments
+       <br/>
+       of Joy
+      </h1>
+      <p class="hero-description">
+       Experience the perfect blend of artisanal coffee, fresh pastries, and a warm atmosphere designed for
+                    connection.
+      </p>
+      <div class="hero-buttons">
+       <a class="btn btn-primary hero-button" href="#menu">
+        View Menu
+       </a>
+       <a class="btn btn-outline hero-button" href="#about">
+        Our Story
+       </a>
+      </div>
+     </div>
+    </section>
+    <section class="features container">
+     <div class="section-title">
+      Why Choose Us?
+     </div>
+     <div class="features-grid">
+      <div class="feature-item">
+       <h3 class="feature-title">
+        ☕ Premium Coffee
+       </h3>
+       <p>
+        Ethically sourced beans roasted to perfection.
+       </p>
+      </div>
+      <div class="feature-item">
+       <h3 class="feature-title">
+        🥐 Fresh Bakery
+       </h3>
+       <p>
+        Pastries baked fresh in-house every morning.
+       </p>
+      </div>
+      <div class="feature-item">
+       <h3 class="feature-title">
+        🛋 Cozy Vibes
+       </h3>
+       <p>
+        The perfect spot to relax, work, or catch up.
+       </p>
+      </div>
+     </div>
+    </section>
+   </section>
+   <section class="site-section" id="menu">
+    <section class="menu-section">
+     <div class="container">
+      <h2 class="section-title">
+       Our Menu
+      </h2>
+      <p class="section-subtitle">
+       Handcrafted beverages and delicious bites.
+      </p>
+      <div class="menu-grid">
+       <!-- Item 1: Coffee -->
+       <div class="menu-card">
+        <img alt="Cappuccino" class="menu-img" src="https://static.vecteezy.com/system/resources/previews/029/467/022/large_2x/generative-ai-hot-cappuccino-with-latte-art-on-wooden-table-with-coffee-beans-photo.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Artisan Cappuccino
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Artisan Cappuccino, rich, velvety espresso crowned with perfectly steamed milk and delicate foam.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Latte" class="menu-img" src="https://www.southernflavoring.com/cdn/shop/articles/iced_coffeeshutterstock_2330060877_4ad4f01e-b446-4ced-b159-a9d6e9b439c9.jpg?v=1753213121"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Vanilla Latte
+          </span>
+          <span class="menu-price">
+           Rs.900
+          </span>
+         </div>
+         <p class="menu-desc">
+          Smooth and velvety, our Vanilla Latte wraps rich espresso in a gentle touch of sweetness.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <!-- Item 2: Bakery -->
+       <div class="menu-card">
+        <img alt="Pancakes" class="menu-img" src="https://www.bakehousecoffeeshop.co.uk/wp-content/uploads/2025/02/Banana-Nutella-Pancake-Stack.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Nutella Pancakes
+          </span>
+          <span class="menu-price">
+           Rs.700
+          </span>
+         </div>
+         <p class="menu-desc">
+          Fluffy pancakes stacked high, kissed with sweetness, morning comfort in
+                                every soft bite.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <!-- Item 3: Breakfast -->
+       <!-- Item 4: Bakery -->
+       <div class="menu-card">
+        <img alt="Cheesecake" class="menu-img" src="https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2017/06/Berry-Cheesecake-Recipe.jpg?resize=3924%2C2615&amp;ssl=1"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Berry Cheesecake
+          </span>
+          <span class="menu-price">
+           Rs.1800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Creamy New York style cheesecake with fresh berry compote.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Waffles" class="menu-img" src="https://www.sorghumcheckoff.com/wp-content/uploads/2024/08/Sorg.-Waffles-003.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Waffles
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Golden waffles with crisp edges and fluffy centers, sweet, warm comfort
+                                in every bite.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <!-- Item 5: Lunch -->
+       <div class="menu-card">
+        <img alt="Turkey Club Sandwich" class="menu-img" src="https://thecozyapron.com/wp-content/uploads/2013/08/turkey-club_08-18-13_1_ca.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Turkey Club
+          </span>
+          <span class="menu-price">
+           Rs.1000
+          </span>
+         </div>
+         <p class="menu-desc">
+          Roasted turkey, bacon, lettuce, tomato on multigrain bread.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <!-- Item 6: Coffee -->
+       <div class="menu-card">
+        <img alt="Americano" class="menu-img" src="https://majestycoffee.com/cdn/shop/articles/americano_misto.jpg?v=1684064972"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Americano Coffee
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Bold, smooth Americano, pure espresso depth, balanced for every sip.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Chocolate Milkshake" class="menu-img" src="https://recipefairy.com/wp-content/uploads/2019/12/chocolate-milkshake-with-icecream-scaled.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Chocolate Milkshake
+          </span>
+          <span class="menu-price">
+           Rs.450
+          </span>
+         </div>
+         <p class="menu-desc">
+          Creamy chocolate bliss, smooth, indulgent, and chilled to perfection in
+                                every sip.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Cookies" class="menu-img" src="https://www.foodandwine.com/thmb/4_UScMzHQCxZzACBITHHmT_EM3U=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Chocolate-Chunk-Halwah-Cookies-FT-RECIPE0923-1f8df755df6d468da98887aa846a2fe3.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Cookies
+          </span>
+          <span class="menu-price">
+           Rs.250
+          </span>
+         </div>
+         <p class="menu-desc">
+          Warm, melt-in-your-mouth cookies, simple moments made irresistibly
+                                delicious.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Donuts" class="menu-img" src="https://www.biggerbolderbaking.com/wp-content/uploads/2020/11/Homemade-Dunkin-Donuts-WS-Thumb-scaled.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Donuts
+          </span>
+          <span class="menu-price">
+           Rs.400
+          </span>
+         </div>
+         <p class="menu-desc">
+          Glazed, pillowy donuts crafted warm and sweet at dawn.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Pastery" class="menu-img" src="https://www.cadburydessertscorner.com/hs-fs/hubfs/dc-website-2022/articles/mini-puff-pastry-desserts-perfect-for-teatime-parties/mini-puff-pastry-desserts-perfect-for-teatime-parties-feature.webp?width=768&amp;height=432&amp;name=mini-puff-pastry-desserts-perfect-for-teatime-parties-feature.webp"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Mini Puff Pastery
+          </span>
+          <span class="menu-price">
+           Rs.300
+          </span>
+         </div>
+         <p class="menu-desc">
+          Delicate mini puffs, light and golden, little bites of flaky, buttery
+                                bliss.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Avocado Toast" class="menu-img" src="https://realfood.tesco.com/media/images/1400X919-SMASHED-AVOCADO-ON-TOAST-BEST-023d08cc-576e-4b15-81f2-e5d30cd745a1-0-1400x919.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Avocado Smash
+          </span>
+          <span class="menu-price">
+           Rs.2000
+          </span>
+         </div>
+         <p class="menu-desc">
+          Sourdough toast topped with seasoned avocado and poached egg.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Pasta" class="menu-img" src="https://assets.epicurious.com/photos/5b886cc5e0a1020c87b31e51/1:1/w_1920,c_limit/Penne-alla-vodka-30082018.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Penne Pasta
+          </span>
+          <span class="menu-price">
+           Rs.900
+          </span>
+         </div>
+         <p class="menu-desc">
+          Penne cooked to perfection, capturing every drop of creamy, indulgent
+                                flavor.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Irish Coffee" class="menu-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkpXZOKXyMQ7pqku_QiEM8RQXh6aW5Uv5sJGO6-X1t0tPfqk7ShepSGSI&amp;s=10"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Irish Coffee
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Silky cream floating atop rich, spirited brew, comfort and character in
+                                one glass.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Brownie" class="menu-img" src="https://icecreambakery.in/wp-content/uploads/2024/12/Brownie-Recipe-with-Cocoa-Powder.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Brownie Pastry
+          </span>
+          <span class="menu-price">
+           Rs.400
+          </span>
+         </div>
+         <p class="menu-desc">
+          Decadent brownie pastry with a rich, fudgy bite&mdash;pure chocolate bliss in
+                                every layer.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Soup" class="menu-img" src="https://www.inspiredtaste.net/wp-content/uploads/2018/10/Homemade-Vegetable-Soup-Recipe-1-1200.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Vegetable Soup
+          </span>
+          <span class="menu-price">
+           Rs.1200
+          </span>
+         </div>
+         <p class="menu-desc">
+          A comforting bowl of soup, slow-simmered to bring out rich, hearty
+                                flavors.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Croissant" class="menu-img" src="https://annaolson.ca/wp-content/uploads/2023/04/Croissants.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Classic Croissant
+          </span>
+          <span class="menu-price">
+           Rs.600
+          </span>
+         </div>
+         <p class="menu-desc">
+          Classic Croissant, golden, airy layers that melt in your mouth with every bite.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Frapp&eacute;" class="menu-img" src="https://img.sndimg.com/food/image/upload/f_auto,c_thumb,q_55,w_860,ar_3:2/v1/img/recipes/23/29/18/x38TQCFcRRiV1FJYbTLP_coffeefrappe2.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Frapp&eacute; Coffee
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          A swirl of frosty coffee bliss, your Frapp&eacute; escape, sip by sip.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Bagels" class="menu-img" src="https://www.thecuriouschickpea.com/wp-content/uploads/2017/08/bagels-9-4.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Bagels New York
+          </span>
+          <span class="menu-price">
+           Rs.500
+          </span>
+         </div>
+         <p class="menu-desc">
+          Chewy New York bagels, baked golden and glossy, iconic flavor in every
+                                hearty bite.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Oreo Milkshake" class="menu-img" src="https://www.allrecipes.com/thmb/3ce4xfQEXz7vzjbrPqM-qaZh-OY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/228324oreo-milkshakeFranceC4x3-8a55db984bf84d27bb3f5a4feab4ea20.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Oreo Milkshake
+          </span>
+          <span class="menu-price">
+           Rs.450
+          </span>
+         </div>
+         <p class="menu-desc">
+          Creamy, chocolate-kissed indulgence, an Oreo milkshake blended to pure,
+                                dreamy perfection.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Mango Milkshake" class="menu-img" src="https://cookingfromheart.com/wp-content/uploads/2019/06/Mango-Mastani-1.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Mango Milkshake
+          </span>
+          <span class="menu-price">
+           Rs.400
+          </span>
+         </div>
+         <p class="menu-desc">
+          Cool, creamy mango bliss, sun-ripened sweetness blended into every
+                                refreshing sip.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Wraps" class="menu-img" src="https://kotanyi-en.imgix.net/wp-content/uploads/2022/07/Wraps_web.jpg?auto=format,compress"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Wraps
+          </span>
+          <span class="menu-price">
+           Rs.700
+          </span>
+         </div>
+         <p class="menu-desc">
+          Warm, soft wraps rolled to perfection and packed with fresh, flavorful
+                                fillings.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Espresso" class="menu-img" src="https://cdn.shopify.com/s/files/1/0601/8783/6659/files/Espresso-cup-with-coffee-beans.jpg?v=1655750550"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Espresso
+          </span>
+          <span class="menu-price">
+           Rs.700
+          </span>
+         </div>
+         <p class="menu-desc">
+          Smooth yet robust, a small cup with a big, unforgettable punch.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Caff&egrave; Mocha" class="menu-img" src="https://www.pamperedchef.com/iceberg/com/recipe/2131269-lg.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Caff&egrave; Mocha
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Bold and concentrated, a pure shot of rich coffee intensity.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Strawberry Milkshake" class="menu-img" src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/06/strawberry-milkshake-recipe-480x270.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Strawberry Milkshake
+          </span>
+          <span class="menu-price">
+           Rs.450
+          </span>
+         </div>
+         <p class="menu-desc">
+          Creamy, chilled strawberry shake, sweet, fruity bliss in every
+                                refreshing sip.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+       <div class="menu-card">
+        <img alt="Iced Coffee" class="menu-img" src="https://img.taste.com.au/UHFv39Ks/taste/2020/05/jun20_vietnamese-iced-coffee-161761-1.jpg"/>
+        <div class="menu-details">
+         <div class="menu-header">
+          <span class="menu-title">
+           Iced Coffee
+          </span>
+          <span class="menu-price">
+           Rs.800
+          </span>
+         </div>
+         <p class="menu-desc">
+          Cool, bold iced coffee, crisp, refreshing energy in every sip.
+         </p>
+         <a class="btn btn-primary menu-order-btn" href="tel:+923216568930">
+          Call to Order
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </section>
+   <section class="site-section" id="about">
+    <div class="container">
+     <div class="about-section">
+      <div class="about-img">
+       <img alt="Cafe Interior" class="about-photo" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&amp;auto=format&amp;fit=crop"/>
+      </div>
+      <div class="about-content">
+       <h2 class="section-title about-title">
+        Our Vision Statement:
+       </h2>
+       <p class="about-description">
+        To be the heart of our community, welcoming hub where people feel at
+                        home the moment they walk in. A space built on connection and creativity, where conversations
+                        flow easily, ideas come to life, and neighbors become friends.
+       </p>
+       <p class="about-description">
+        We aim to create an environment where simple daily joys are
+                        celebrated: the comfort of a familiar cup, the excitement of discovering something new, and the
+                        peaceful pause that makes a busy day feel lighter.
+       </p>
+       <p class="about-description">
+        Every cup we serve is more than a drink, it&rsquo;s an invitation to slow
+                        down, share a moment, and feel part of something meaningful.
+       </p>
+       <h2 class="section-title about-title">
+        Our Mission:
+       </h2>
+       <p class="about-description">
+        To enrich the lives of our customers by offering exceptional,
+                        ethically-sourced coffee and freshly baked pastries in a warm, friendly, and laughter-filled
+                        environment.
+       </p>
+       <p class="about-description">
+        We&rsquo;re dedicated to creating a place where people feel comfortable,
+                        connected, and cared for, a spot to relax, recharge, or share moments with others.
+       </p>
+       <p class="about-description">
+        Every cup and every pastry is crafted with intention, bringing
+                        together quality, kindness, and the joy of everyday living.
+       </p>
+       <a class="btn btn-outline-dark" href="#contact">
+        Visit Us Today
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="site-section" id="blog">
+    <div class="container content-section">
+     <h2 class="section-title">
+      The Coffee Blog
+     </h2>
+     <p class="section-subtitle">
+      News, recipes, and stories from the world of coffee.
+     </p>
+     <div class="social-links">
+      <h3 class="social-heading">
+       Follow Us on Social Media
+      </h3>
+      <a class="social-link" href="https://www.facebook.com/share/1FmwYjX7Fi/" rel="noopener noreferrer" target="_blank">
+       Facebook|
+      </a>
+      <a class="social-link" href="https://www.instagram.com/latte_laughss?utm_source=qr&amp;igsh=MWdybGQ2eWt2aDM5eA==" rel="noopener noreferrer" target="_blank">
+       Instagram|
+      </a>
+      <a class="social-link" href="https://x.com/Latte_Laughs?t=LsfDxmrZfaFP9VkVX7PJqg&amp;s=09" rel="noopener noreferrer" target="_blank">
+       Twitter | X
+      </a>
+     </div>
+     <div class="blog-grid">
+      <div class="blog-card">
+       <img alt="Coffee History" class="blog-image" src="https://cococino.com.au/cdn/shop/articles/organic-coffee-beans-or-the-history-and-origins-cococino-coffee.jpg?v=1674717408"/>
+       <div class="blog-content">
+        <span class="blog-date">
+         October 12, 2025
+        </span>
+        <h3 class="blog-title">
+         The Legend of the Bean: A Coffee History
+        </h3>
+        <p class="blog-description">
+         Trace the legendary journey of the coffee bean, from its mythical discovery in the highlands
+                            of
+                            Ethiopia to its status as a global phenomenon today.
+        </p>
+        <a class="btn btn-outline-dark blog-link" href="https://www.aboutcoffee.org/origins/history-of-coffee/">
+         Read More &rarr;
+        </a>
+       </div>
+      </div>
+      <div class="blog-card">
+       <img alt="Pour Over Coffee" class="blog-image" src="https://equipoisecoffee.com/wp-content/uploads/2025/04/0365d018-c44b-4903-afb4-e1dd89093774ltNRhtFEiZ_B-4DWmPJznEXZYjKi0yfl.jpg"/>
+       <div class="blog-content">
+        <span class="blog-date">
+         October 01, 2025
+        </span>
+        <h3 class="blog-title">
+         Pour-Over Perfection: Your Ultimate Brewing Guide
+        </h3>
+        <p class="blog-description">
+         Unlock the secrets to a perfectly balanced cup. We break down the variables: grind size,
+                            water
+                            temperature, and the crucial pour technique for maximum flavor.
+        </p>
+        <a class="btn btn-outline-dark blog-link" href="https://www.highlandercoffee.com/unlocking-the-secrets-of-your-morning-cup-a-guide-to-the-path-of-coffee-from-tree-to-cup/">
+         Read More &rarr;
+        </a>
+       </div>
+      </div>
+      <div class="blog-card">
+       <img alt="Coffee Farmer" class="blog-image" src="https://trellis.net/wp-content/uploads/2024/07/coffee_farmer_sstock.jpg?w=1024"/>
+       <div class="blog-content">
+        <span class="blog-date">
+         September 15, 2025
+        </span>
+        <h3 class="blog-title">
+         Fair Trade &amp; Flavor: Why Ethical Sourcing Matters
+        </h3>
+        <p class="blog-description">
+         Learn about our commitment to sustainable farming and fair wages, and how choosing ethical
+                            beans
+                            not only supports farmers but delivers better taste.
+        </p>
+        <a class="btn btn-outline-dark blog-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11101400/">
+         Read More &rarr;
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="site-section" id="services">
+    <div class="container content-section">
+     <h2 class="section-title">
+      Our Dedicated Services
+     </h2>
+     <p class="section-subtitle">
+      Dedicated to personalized service with care and excellence.
+     </p>
+     <div class="social-links">
+      <h3 class="social-heading">
+       Make Your Event Special
+      </h3>
+      <p>
+       Ready to book? Contact us for a personalized quote.
+      </p>
+     </div>
+     <div class="blog-grid">
+      <!-- Service Card 1: Catering -->
+      <div class="blog-card">
+       <img alt="Coffee Catering" class="blog-image" src="https://www.savourychef.com/wp-content/uploads/2024/07/SCF_mobile_espresso-bar-3a.jpg"/>
+       <div class="blog-content">
+        <span class="blog-date">
+         Full-Service Packages
+        </span>
+        <h3 class="blog-title">
+         Mobile Coffee Bar &amp; Event Catering Experts
+        </h3>
+        <p class="blog-description">
+         Bring the Latte &amp; Laughs experience to your next event! We offer full-service mobile espresso
+                        bars, professional baristas, and a selection of our signature pastries.
+        </p>
+        <a class="btn btn-outline-dark blog-link" href="https://www.instagram.com/latte_laughss?utm_source=qr&amp;igsh=MWdybGQ2eWt2aDM5eA==">
+         View Packages &rarr;
+        </a>
+       </div>
+      </div>
+      <!-- Service Card 2: Corporate Consulting -->
+      <div class="blog-card">
+       <img alt="Barista Training" class="blog-image" src="https://texascoffeeschool.com/wp-content/uploads/2020/08/barista-training-coffee-shop-business.jpg"/>
+       <div class="blog-content">
+        <span class="blog-date">
+         Expert Guidance
+        </span>
+        <h3 class="blog-title">
+         Coffee Shop Consulting &amp; Training
+        </h3>
+        <p class="blog-description">
+         Starting your own caf&eacute;? Our experts can help with sourcing, equipment setup, menu development,
+                        and professional barista training for your team.
+        </p>
+        <a class="btn btn-outline-dark blog-link" href="https://www.instagram.com/latte_laughss?utm_source=qr&amp;igsh=MWdybGQ2eWt2aDM5eA==">
+         Request Consultation &rarr;
+        </a>
+       </div>
+      </div>
+      <!-- Service Card 3: Wholesale Beans -->
+      <div class="blog-card">
+       <img alt="Bag of Coffee Beans" class="blog-image" src="https://usroast.com/cdn/shop/articles/understanding-wholesale-coffee-costs-927835.jpg?v=1713886527"/>
+       <div class="blog-content">
+        <span class="blog-date">
+         Bulk Ordering Available
+        </span>
+        <h3 class="blog-title">
+         Wholesale Coffee Bean Supply &amp; Distribution
+        </h3>
+        <p class="blog-description">
+         Partner with us! We supply businesses, restaurants, and offices with our freshly roasted,
+                        ethically sourced signature coffee blends at competitive wholesale prices.
+        </p>
+        <a class="btn btn-outline-dark blog-link" href="https://www.instagram.com/latte_laughss?utm_source=qr&amp;igsh=MWdybGQ2eWt2aDM5eA==">
+         Inquire Now &rarr;
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="site-section" id="contact">
+    <div class="container content-section">
+     <h2 class="section-title">
+      Get In Touch
+     </h2>
+     <p class="section-subtitle">
+      We'd love to hear from you.
+     </p>
+     <div class="contact-container">
+      <div class="contact-info">
+       <div class="contact-info-card">
+        <div class="contact-icon">
+         📍
+        </div>
+        <div>
+         <h4>
+          Visit Us
+         </h4>
+         <p>
+          Prism Arcade 1, Phase 7, Bahria Town, Islamabad, Pakistan.
+         </p>
+        </div>
+       </div>
+       <div class="contact-info-card">
+        <div class="contact-icon">
+         📞
+        </div>
+        <div>
+         <h4>
+          Call Us
+         </h4>
+         <p>
+          <a href="tel:+923216568930">
+           (+92) 321-6568930
+          </a>
+         </p>
+        </div>
+       </div>
+       <div class="contact-info-card">
+        <div class="contact-icon">
+         ✉
+        </div>
+        <div>
+         <h4>
+          Email Us
+         </h4>
+         <p>
+          <a href="mailto:latteandlaughs@gmail.com">
+           latteandlaughs@gmail.com
+          </a>
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- GOOGLE MAP EMBED -->
+     <div class="map-container">
+      <iframe allowfullscreen="" class="map-frame" frameborder="0" height="400" loading="lazy" src="https://www.google.com/maps?q=Prism+Arcade+1+Phase+7+Bahria+Town+Islamabad+Pakistan&amp;output=embed" title="Map showing the Latte &amp; Laughs location in Bahria Town, Islamabad" width="100%">
+      </iframe>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer>
+   <div class="container">
+    <div class="footer-grid">
+     <div class="footer-column">
+      <h4 class="footer-title">
+       Latte &amp; Laughs
+      </h4>
+      <p>
+       Step into a space designed for comfort and connection, where the aroma of freshly brewed coffee invites you to slow down. This is more than just a caf&eacute;, it&rsquo;s a cozy sanctuary for the soul, a haven where creative minds find inspiration in the quiet buzz and warm lighting, and friends gather over shared laughter and steaming mugs. Here, every moment is crafted to nourish both your spirit and your sense of belonging.
+      </p>
+     </div>
+     <div class="footer-column">
+      <h4 class="footer-title">
+       Quick Links
+      </h4>
+      <ul class="footer-links">
+       <li class="footer-item">
+        <a class="footer-link" href="#home">
+         Home
+        </a>
+       </li>
+       <li class="footer-item">
+        <a class="footer-link" href="#menu">
+         Menu
+        </a>
+       </li>
+       <li class="footer-item">
+        <a class="footer-link" href="#about">
+         About
+        </a>
+       </li>
+       <li class="footer-item">
+        <a class="footer-link" href="#blog">
+         Blog
+        </a>
+       </li>
+       <li class="footer-item">
+        <a class="footer-link" href="#services">
+         Services
+        </a>
+       </li>
+       <li class="footer-item">
+        <a class="footer-link" href="#contact">
+         Contact
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="footer-column">
+      <h4 class="footer-title">
+       Hours
+      </h4>
+      <ul class="footer-links">
+       <li class="footer-item">
+        Mon-Fri: 7am - 8pm
+       </li>
+       <li class="footer-item">
+        Sat-Sun: 7am - 11pm
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="copyright">
+     &copy; 2025 Latte &amp; Laughs. All rights reserved.
+    </div>
+   </div>
+  </footer>
+ </body>
+</html>
